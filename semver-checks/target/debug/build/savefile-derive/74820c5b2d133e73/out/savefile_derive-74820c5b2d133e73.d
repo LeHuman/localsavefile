@@ -1,0 +1,9 @@
+/home/runner/work/localsavefile/localsavefile/semver-checks/target/debug/build/savefile-derive/74820c5b2d133e73/out/savefile_derive-74820c5b2d133e73.d: /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/lib.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/common.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/serialize.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/deserialize.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/savefile_abi.rs
+
+/home/runner/work/localsavefile/localsavefile/semver-checks/target/debug/build/savefile-derive/74820c5b2d133e73/out/libsavefile_derive-74820c5b2d133e73.so: /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/lib.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/common.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/serialize.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/deserialize.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/savefile_abi.rs
+
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/lib.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/common.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/serialize.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/deserialize.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/savefile-derive-0.20.7/src/savefile_abi.rs:

@@ -1,0 +1,11 @@
+/home/runner/work/localsavefile/localsavefile/semver-checks/target/debug/build/arrayvec/f32483ce0026c6fd/out/arrayvec-f32483ce0026c6fd.d: /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/lib.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec_impl.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/array_string.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/char.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/errors.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/utils.rs
+
+/home/runner/work/localsavefile/localsavefile/semver-checks/target/debug/build/arrayvec/f32483ce0026c6fd/out/libarrayvec-f32483ce0026c6fd.rmeta: /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/lib.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec_impl.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/array_string.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/char.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/errors.rs /home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/utils.rs
+
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/lib.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec_impl.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/arrayvec.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/array_string.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/char.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/errors.rs:
+/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/arrayvec-0.7.9/src/utils.rs:

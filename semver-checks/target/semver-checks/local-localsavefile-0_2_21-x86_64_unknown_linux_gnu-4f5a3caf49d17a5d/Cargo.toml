@@ -1,0 +1,15 @@
+[package]
+name = "placeholder"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+members = []
+
+[dependencies.localsavefile]
+path = "/home/runner/work/localsavefile/localsavefile/localsavefile"
+
+[lib]
+path = "lib.rs"
+required-features = []

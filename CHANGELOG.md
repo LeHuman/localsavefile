@@ -2,7 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
-## [unreleased]
+## [0.2.22] - 2026-12-07
+
+### ⚙️ Miscellaneous Tasks
+
+- :construction_worker: Direct-push auto-release and audit ignores
+- :construction_worker: Fix auto-merge and audit workflows
+- :construction_worker: Rebase before release push and update yanked pin-project-lite
+- :bookmark: Release v0.2.22
+
+### Build
+
+- *(deps)* Bump savefile from 0.20.6 to 0.20.7
+- *(deps)* Bump syn from 3.0.9 to 3.0.10
+
+## [0.2.21] - 2026-11-08
+
+### 📚 Documentation
+
+- :memo: Update CHANGELOG.md
 
 ### ⚙️ Miscellaneous Tasks
 
