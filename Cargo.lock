@@ -523,9 +523,9 @@ dependencies = [
 
 [[package]]
 name = "savefile"
-version = "0.20.6"
+version = "0.20.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3c60cea3bf0b4bc3daef6a409064cbbe8fa2b380f38ec7dd07811aa23c5aa2bd"
+checksum = "e0e45946ab0b18d7e6e182b33b59ac4ade0d0bfc94fdfd82d272880f983d540b"
 dependencies = [
  "arrayvec",
  "bit-set 0.5.3",
@@ -546,9 +546,9 @@ dependencies = [
 
 [[package]]
 name = "savefile-derive"
-version = "0.20.6"
+version = "0.20.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d1ad54c68e0f1e867da254d1d21433adf4089bb9a028342675d857efccac5155"
+checksum = "a8f7fec4c0de968516cf562206076f8b4a455d6b9a14d24fc92b93509ec7806e"
 dependencies = [
  "proc-macro2",
  "quote",
