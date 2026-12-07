@@ -43,9 +43,37 @@ jobs:
         uses: dependabot/fetch-metadata@v3
         with:
           github-token: "${{ secrets.GITHUB_TOKEN }}"
-      - name: Enable auto-merge for Dependabot PRs
+      - name: Wait for other checks
         if: success() && steps.metadata.outputs.update-type == 'version-update:semver-patch'
-        run: gh pr merge --auto --merge "$PR_URL"
+        run: |
+          for i in $(seq 1 40); do
+            OUT=$(gh pr checks "$PR_URL" --json name,bucket 2>/dev/null || echo '[]')
+            FAILED=$(echo "$OUT" | jq -r '.[] | select(.name != "dependabot") | select(.bucket == "fail" or .bucket == "cancel") | .name')
+            if [ -n "$FAILED" ]; then
+              echo "Failed checks: $FAILED"
+              exit 1
+            fi
+            PENDING=$(echo "$OUT" | jq -r '.[] | select(.name != "dependabot") | select(.bucket == "pending") | .name')
+            if [ -z "$PENDING" ]; then
+              echo "All other checks passed"
+              break
+            fi
+            sleep 15
+          done
+        env:
+          PR_URL: ${{github.event.pull_request.html_url}}
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
+      - name: Merge Dependabot PR
+        if: success() && steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        run: |
+          for attempt in 1 2 3; do
+            if gh pr merge --merge "$PR_URL"; then
+              exit 0
+            fi
+            echo "Attempt $attempt failed (transient API error), retrying in 15s..."
+            sleep 15
+          done
+          exit 1
         env:
           PR_URL: ${{github.event.pull_request.html_url}}
           GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
