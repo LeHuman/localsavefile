@@ -1,6 +1,5 @@
 name: Auto Release
 # Enable Settings > General > Allow auto-merge
-
 on:
   schedule:
     # At 00:00 on Sunday
@@ -18,32 +17,26 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: rustfmt, clippy
-      - uses: taiki-e/install-action@v2.85.5
-        with:
-          tool: cargo-workspaces
       - name: Check for Changes
         id: check
         run: |
-          if cargo workspaces changed --error-on-empty; then
-            echo "has_changes=true" >> $GITHUB_OUTPUT
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          if [ -z "$LATEST_TAG" ]; then
+            echo "No tags found, releasing"
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          elif [ -n "$(git diff --name-only "$LATEST_TAG"..HEAD -- . ':(exclude)CHANGELOG.md' ':(exclude).github' ':(exclude).vscode' | head -n 1)" ]; then
+            echo "Found dependency/source changes since $LATEST_TAG, releasing"
+            echo "has_changes=true" >> "$GITHUB_OUTPUT"
           else
-            echo "has_changes=false" >> $GITHUB_OUTPUT
+            echo "Only automation/changelog changes since $LATEST_TAG, skipping"
+            echo "has_changes=false" >> "$GITHUB_OUTPUT"
           fi
   auto-release:
     name: Auto Release
     runs-on: ubuntu-latest
-    if: ${{needs.check-changes.outputs.has_changes}} == 'true'
+    needs: check-changes
+    if: needs.check-changes.outputs.has_changes == 'true'
     steps:
-      - name: GitHub Checks
-        uses: poseidon/wait-for-status-checks@v0.7.0
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          timeout: 500
-          ignore: ${{ github.workflow }}
       - name: Checkout repository
         uses: actions/checkout@v7
         with:
@@ -53,14 +46,14 @@ jobs:
         with:
           components: rustfmt, clippy
       - uses: Swatinem/rust-cache@v2
-      - uses: taiki-e/install-action@v2.85.5
+      - uses: taiki-e/install-action@v2.90.11
         with:
           tool: cargo-workspaces
-      - name: Check semver # IMPROVE: Bump version appropriately
+      - name: Check semver
         uses: obi1kenobi/cargo-semver-checks-action@v2.9
         with:
           rust-toolchain: manual
-          exclude: localsavefile-test # IMPROVE: External list/config for crates to ignore in workspaces
+          exclude: localsavefile-test
       - name: Git Set User
         run: |
           git config user.name 'github-actions[bot]'
@@ -68,34 +61,22 @@ jobs:
       - name: Bump Version
         run: |
           cargo workspaces version --force '*' --no-git-push --no-git-tag --no-global-tag --message "chore: :bookmark: Release v%v" --exact -y patch
-      - name: Capture Version
-        run: |
-          {
-            echo 'ws_version<<EOF'
-            cargo workspaces version --force '*' --no-git-commit -y skip 2>&1
-            echo EOF
-          } >> "$GITHUB_ENV"
-      - name: Output Version
-        run: echo "VERSION=$(echo "$ws_version" | grep 'common version' | sed 's/.*version //')" >> $GITHUB_ENV
+          VERSION=$(grep -m1 '^version = ' localsavefile/Cargo.toml | cut -d '"' -f 2)
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "Bumped to v$VERSION"
       - name: Update CHANGELOG.md
         uses: orhun/git-cliff-action@v4
         with:
           config: cliff.toml
-          args: --verbose
+          args: --tag v${{ env.VERSION }}
         env:
           OUTPUT: CHANGELOG.md
           GITHUB_REPO: ${{ github.repository }}
-      - name: Git Commit CHANGELOG.md
-        run: |-
-          git add CHANGELOG.md
-          git commit -m "docs: :memo: Update CHANGELOG.md"
-          git push origin HEAD:auto-release-${{ env.VERSION }}
-          git status
       - name: Run security audit
         uses: rustsec/audit-check@v2.0.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Run tests # TODO: Rust CI/CD externally
+      - name: Run tests
         run: cargo test --all-features --workspace
       - name: Check formatting
         run: cargo fmt --all --check
@@ -105,75 +86,26 @@ jobs:
         env:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --no-deps --document-private-items --all-features --workspace --examples
-      - name: Create pull request
+      - name: Commit and push release
         run: |
-          gh pr create --title "Auto Release v${{ env.VERSION }}" --body "Auto release for v${{ env.VERSION }}" --base main --head auto-release-${{ env.VERSION }}
-          pr_url=$(gh pr list --base main --head auto-release-${{ env.VERSION }} --json number -q '.[0].number')
-          echo "pr_number=$pr_url" >> $GITHUB_ENV
-          echo $pr_url
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Merge the pull request
-        run: gh pr merge --auto --merge --repo ${{ github.repository }} ${{ env.pr_number }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Wait until PR is merged or checks fail
-        run: |
-          COUNTER=0
-          MAX_RETRIES=12
-          SLEEP_TIME=10
-
-          while ((COUNTER < MAX_RETRIES)); do
-            echo "Checking PR status..."
-
-            # Fetch PR status
-            PR_STATUS=$(gh pr view "${{ env.pr_number }}" --json state --jq ".state")
-
-            # Check if PR is merged or closed
-            if [[ "$PR_STATUS" == "MERGED" ]]; then
-                echo "PR is merged. Exiting."
-                exit 0
-            elif [[ "$PR_STATUS" == "CLOSED" ]]; then
-                echo "PR was closed. Exiting."
-                exit 0
-            fi
-
-            echo "Checking PR checks..."
-
-            # Check if any checks have failed
-            set +e
-            CHECK_FAILED=$(gh pr checks "${{ env.pr_number }}" --json state | grep FAILURE) || true
-            echo "PR Check"
-            if [[ "$CHECK_FAILED" != "" ]]; then
-                echo "PR checks failed. Exiting."
-                exit 1
-            fi
-
-            # Increment the counter and wait
-            (( COUNTER++ ))
-            echo "Still waiting for PR to be merged or fail. Attempt $COUNTER of $MAX_RETRIES."
-            sleep $SLEEP_TIME
-          done
-
-          echo "Maximum retries reached. Exiting."
-          exit 1
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      - name: Tag the merge commit
-        if: success()
-        run: |-
-          git reset --hard
-          git fetch --all
-          git checkout main
-          git pull origin main
-          set +e
-          git tag v${{ env.VERSION }} || true
-          git push origin tag v${{ env.VERSION }}
-      - name: Publish localsavefile-derive #TODO: Rust CI/CD externally
+          git add -A
+          git commit -m "docs: :memo: Update CHANGELOG.md"
+          git push origin main
+          git tag "v${{ env.VERSION }}"
+          git push origin "v${{ env.VERSION }}"
+      - name: Publish localsavefile-derive
         run: cargo publish -p localsavefile-derive
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
       - name: Publish localsavefile
-        run: cargo publish -p localsavefile
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if cargo publish -p localsavefile; then
+              exit 0
+            fi
+            echo "Publish attempt $attempt failed, retrying in 30s..."
+            sleep 30
+          done
+          exit 1
         env:
           CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}

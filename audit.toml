@@ -1,0 +1,6 @@
+[advisories]
+# RUSTSEC-2026-0543 (chrono is unmaintained) is transitive only:
+# savefile depends on it; localsavefile itself has no chrono usage.
+# Remove this ignore once savefile migrates.
+# Track: https://github.com/chronotope/chrono/issues/1768
+ignore = ["RUSTSEC-2026-0543"]
